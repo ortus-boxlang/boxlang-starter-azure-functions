@@ -63,6 +63,8 @@ compileTestJava {
 test {
 	dependsOn 'generateManifest'
     useJUnitPlatform()
+    // Point the runtime at the BoxLang source root so handlers/ routes resolve under test
+	environment 'BOXLANG_AZURE_ROOT', file( 'src/main/bx' ).absolutePath
     testLogging {
 		showStandardStreams = true
 	}
